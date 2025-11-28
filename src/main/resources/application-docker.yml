@@ -1,0 +1,43 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "${CORS_ALLOWED_ORIGINS:*}"
+            allowed-methods: "${CORS_ALLOWED_METHODS:GET,POST,PUT,DELETE,OPTIONS}"
+            allowed-headers: "${CORS_ALLOWED_HEADERS:*}"
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:redis}
+      port: ${SPRING_REDIS_PORT:6379}
+      password: ${SPRING_REDIS_PASSWORD:}
+
+services:
+  auth-service:
+    url: ${SERVICES_AUTH_SERVICE_URL:http://auth-service:8080}
+  user-service:
+    url: ${SERVICES_USER_SERVICE_URL:http://user-service:8081}
+
+jwt:
+  secret: ${JWT_SECRET:mySecretKeyForJWTGenerationAndValidationInApiGatewayService2024}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE:health,info,metrics}
+  endpoint:
+    health:
+      show-details: ${MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:always}
+
+logging:
+  level:
+    com.innowise.demo.apigateway: ${LOGGING_LEVEL_COM_INNOWISE_DEMO_APIGATEWAY:INFO}
+    org.springframework.cloud.gateway: ${LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_CLOUD_GATEWAY:DEBUG}
